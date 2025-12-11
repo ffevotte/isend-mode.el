@@ -181,7 +181,7 @@ Possible values include:
 
 ;;;###autoload
 (defun isend-default-shell-setup ()
-  (when (eq major-mode 'sh-mode)
+  (when (or (eq major-mode 'sh-mode) (eq major-mode 'bash-ts-mode)) 
     (set (make-local-variable 'isend-skip-empty-lines)     t)
     (set (make-local-variable 'isend-strip-empty-lines)    nil)
     (set (make-local-variable 'isend-delete-indentation)   nil)
@@ -193,7 +193,7 @@ Possible values include:
 
 ;;;###autoload
 (defun isend-default-python-setup ()
-  (when (eq major-mode 'python-mode)
+  (when (or (eq major-mode 'python-mode) (eq major-mode 'python-ts-mode)) 
     (set (make-local-variable 'isend-skip-empty-lines)     nil)
     (set (make-local-variable 'isend-strip-empty-lines)    t)
     (set (make-local-variable 'isend-delete-indentation)   t)
