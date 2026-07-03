@@ -449,6 +449,8 @@ indentation."
       (isend--send-dest-vterm contents))
      ((eq major-mode 'eat-mode)
       (isend--send-dest-eat contents))
+     ((eq major-mode 'ghostel-mode)
+      (isend--send-dest-ghostel contents))
      (t
       (isend--send-dest-default contents)))))
 
@@ -480,8 +482,15 @@ indentation."
   (vterm-send-return))
 
 (defun isend--send-dest-eat (contents)
-  (eat-send-string-as-yank eat--terminal contents)
-  (eat-send-string-as-yank eat--terminal "\n"))
+    "send line to eat terminal"
+    ;; this is called with a with-current-buffer of destination
+    (eat--send-string (get-process (buffer-name)) contents)
+    (eat-self-input 1 13))
+
+(defun isend--send-dest-ghostel (contents)
+  (ghostel-send-string  contents)
+  (ghostel-send-key "return"))
+
 
 (provide 'isend-mode)
 
