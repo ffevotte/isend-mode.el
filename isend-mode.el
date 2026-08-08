@@ -181,7 +181,7 @@ Possible values include:
 
 ;;;###autoload
 (defun isend-default-shell-setup ()
-  (when (eq major-mode 'sh-mode)
+  (when (or (eq major-mode 'sh-mode) (eq major-mode 'bash-ts-mode)) 
     (set (make-local-variable 'isend-skip-empty-lines)     t)
     (set (make-local-variable 'isend-strip-empty-lines)    nil)
     (set (make-local-variable 'isend-delete-indentation)   nil)
@@ -193,7 +193,7 @@ Possible values include:
 
 ;;;###autoload
 (defun isend-default-python-setup ()
-  (when (eq major-mode 'python-mode)
+  (when (or (eq major-mode 'python-mode) (eq major-mode 'python-ts-mode)) 
     (set (make-local-variable 'isend-skip-empty-lines)     nil)
     (set (make-local-variable 'isend-strip-empty-lines)    t)
     (set (make-local-variable 'isend-delete-indentation)   t)
@@ -447,6 +447,10 @@ indentation."
       (isend--send-dest-term contents))
      ((eq major-mode 'vterm-mode)
       (isend--send-dest-vterm contents))
+     ((eq major-mode 'eat-mode)
+      (isend--send-dest-eat contents))
+     ((eq major-mode 'ghostel-mode)
+      (isend--send-dest-ghostel contents))
      (t
       (isend--send-dest-default contents)))))
 
@@ -476,6 +480,16 @@ indentation."
 (defun isend--send-dest-vterm (contents)
   (vterm-send-string contents)
   (vterm-send-return))
+
+(defun isend--send-dest-eat (contents)
+    "send line to eat terminal"
+    ;; this is called with a with-current-buffer of destination
+    (eat--send-string (get-process (buffer-name)) contents)
+    (eat-self-input 1 13))
+
+(defun isend--send-dest-ghostel (contents)
+  (ghostel-send-string  contents)
+  (ghostel-send-key "return"))
 
 
 (provide 'isend-mode)
